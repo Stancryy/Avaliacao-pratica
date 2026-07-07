@@ -1,0 +1,128 @@
+/* Atividade: Aplicar identidade visual
+*/
+
+.grid-container {
+  display: grid;
+  height: 100vh;
+  gap: 10px;
+  
+  grid-template-columns: 200px 1fr;
+  grid-template-rows: 60px 1fr;
+  
+  grid-template-areas: 
+    "sidebar header"
+    "sidebar main";
+}
+
+.header { 
+  grid-area: header; 
+  background-color: #f1c40f; 
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap:15px;
+  padding: 15px;
+}
+.sidebar { grid-area: sidebar; background-color: #3498db; }
+.content { 
+  grid-area: main; 
+  background-color: #ecf0f1; 
+  padding: 20px;
+  
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(700px, 1fr));
+  gap: 15px;
+  align-content: start;
+}
+
+.post {
+  background-color: white;
+  border: 1px solid #ccc;
+  height: 150px;
+}
+
+.PopUp{
+  position: fixed;
+  left: 30%;
+  top: 10%;
+  width: 40%;
+  border: 2px solid black;
+  border-radius: 1em;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  background-color: white;
+  z-index: 10;
+  padding: 15px;
+}
+
+.inputPopup{
+  width: 300px;
+}
+
+.menuNav{
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+}
+
+.menuLink{
+  color: white;
+  text-decoration: none;
+  padding: 10px;
+  font-size: 16px;
+}
+
+.menuLink:hover{
+  background-color: #2980b9;
+}
+
+.logButton{
+  padding: 8px 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  background-color: #333;
+  color: white;
+  font-size: 14px;
+}
+
+.landing{
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.landingBtn{
+  padding: 10px 20px;
+  border: 2px solid #3498db;
+  border-radius: 5px;
+  background-color: #3498db;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.landingBtn:hover{
+  background-color: #2980b9;
+}
+
+.cardVaga{
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 15px;
+}
+
+.vagaInfo{
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  color: #555;
+}
+
+.inputTitulo{
+  width: 700px;
+  padding: 5px;
+  font-size: 14px;
+}
