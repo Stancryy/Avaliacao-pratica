@@ -4,7 +4,7 @@ import PostBox from '../components/postbox.js';
 import TextBox from '../components/textbox.js';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../api';
 
 function HomePage() {
     const [posts, setPosts] = useState([]);
@@ -12,7 +12,7 @@ function HomePage() {
 
     const buscarPosts = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/posts');
+        const res = await api.get('/posts');
         console.log("posts carregados: ", res.data)
         setPosts(res.data);
       } catch (err) {
