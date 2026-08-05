@@ -2,7 +2,7 @@
 import { BiLike } from "react-icons/bi";
 import "./postbox.css"
 import { useState } from "react";
-import axios from "axios";
+import api from "../api";
 
 function PostBox({ id, titulo, texto, curtidas, minhaCurtida, nomeAutor }){
     const [likes, setLikes] = useState(curtidas);
@@ -15,7 +15,7 @@ function PostBox({ id, titulo, texto, curtidas, minhaCurtida, nomeAutor }){
         }
 
         try {
-            const res = await axios.put('http://localhost:5000/posts/' + id + '/curtir');
+            const res = await api.put('/posts/' + id + '/curtir');
             console.log("curtiu post: ", res.data)
             setLikes(res.data.curtidas);
             setJaCurtiu(true);
