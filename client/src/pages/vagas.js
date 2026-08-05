@@ -2,7 +2,7 @@
 import './main.css';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
+import api from '../api';
 
 function Vagas() {
     const [vagas, setVagas] = useState([]);
@@ -10,7 +10,7 @@ function Vagas() {
     useEffect(() => {
       const buscarVagas = async () => {
         try {
-          const res = await axios.get('http://localhost:5000/vagas');
+          const res = await api.get('/vagas');
           console.log("vagas carregadas: ", res.data)
           setVagas(res.data);
         } catch (err) {
