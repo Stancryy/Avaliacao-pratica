@@ -1,7 +1,7 @@
 //Atividade: mostrar erros de login ao usuario caso não cadastrado ou senha incorreta
 import React, { useState } from 'react';
 import "./popUp.css";
-import axios from "axios";
+import api from "../api";
 
 function PopUp({ showPopUp, closePopUp }) {
   const [email, setEmail] = useState('');
@@ -22,7 +22,7 @@ function PopUp({ showPopUp, closePopUp }) {
   const postLogin = async () => {
     try {
       setErro('');
-      const response = await axios.post('http://localhost:5000/login', {
+      const response = await api.post('/login', {
         email: email,
         senha: senha,
       }, {
