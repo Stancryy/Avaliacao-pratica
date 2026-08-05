@@ -34,18 +34,18 @@ function Registrar() {
             const response = await
                 api.post('/registrar', {
                     nome: nome,
-                    idade: idade,
+                    idade: Number(idade) || 0,
                     email: email,
                     senha: senha,
-                    confirma_senha:senha,
-                }, {
+                    confirma_senha: senha,
                 })
             console.log("usuario criado: ", response.data)
             alert("Usuario criado com sucesso!")
         }
         catch (e) { 
             console.log("erro no registro: ", e)
-            alert("Erro ao registrar, tente novamente")
+            const mensagemErro = e.response?.data?.detalhes || e.response?.data?.erro || e.message || "Erro ao registrar, tente novamente";
+            alert("Erro: " + mensagemErro);
         }
     }
 
