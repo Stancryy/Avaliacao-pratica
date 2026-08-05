@@ -28,7 +28,9 @@ app.put('/posts/:id/curtir', postController.curtirPost);
 
 app.get('/vagas', vagaController.listarVagas);
 
+const PORT = process.env.PORT || 5000;
+
 db.sequelize.sync().then(() => {
-  app.listen(5000, () => console.log("Servidor da clínica rodando na porta 5000"));
+  app.listen(PORT, () => console.log(`Servidor da clínica rodando na porta ${PORT}`));
 })
 .catch(err => console.log('Error: ' + err));
