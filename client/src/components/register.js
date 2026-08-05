@@ -1,7 +1,7 @@
 //Atividade: Incluir campo necessario para integração com backend e registrar 2 usuarios novos
 import { useState } from "react";
 import "./register.css";
-import axios from "axios";
+import api from "../api";
 
 function Registrar() {
     const [nome, setNome] = useState('');
@@ -31,7 +31,7 @@ function Registrar() {
     const manipularBotao = async () => {
         try {
             const response = await
-                axios.post('http://localhost:5000/registrar', {
+                api.post('/registrar', {
                     nome: nome,
                     idade: idade,
                     email: email,
