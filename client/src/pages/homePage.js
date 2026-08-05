@@ -27,6 +27,7 @@ function HomePage() {
         return;
       }
       buscarPosts();
+      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     const fazerLogout = () => {
