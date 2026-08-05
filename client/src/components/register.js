@@ -28,7 +28,8 @@ function Registrar() {
         console.log(senha)
     };
 
-    const manipularBotao = async () => {
+    const manipularBotao = async (e) => {
+        if (e) e.preventDefault();
         try {
             const response = await
                 api.post('/registrar', {
@@ -49,7 +50,7 @@ function Registrar() {
     }
 
     return (
-        <form className="formRegistro">Registrar novo usuário
+        <form className="formRegistro" onSubmit={manipularBotao}>Registrar novo usuário
             <label className="labelRegistro">Nome</label>
             <input className="inputRegistro" onChange={manipularNome}></input>
             <label className="labelRegistro">Idade</label>
@@ -66,7 +67,7 @@ function Registrar() {
                 />
                 minimo 8 caracteres
             </label>
-            <button className="buttonRegistro" onClick={manipularBotao} > Enviar </button>
+            <button type="submit" className="buttonRegistro"> Enviar </button>
         </form>
     )
 }
