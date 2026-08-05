@@ -1,7 +1,7 @@
 //Atividade: Enviar Dados pela requisição web HTTP
 import { useState } from "react";
 import "./textbox.css"
-import axios from "axios";
+import api from "../api";
 
 function TextBox({ onPostCriado }){
     const [textValue, setText] = useState('');
@@ -18,7 +18,7 @@ function TextBox({ onPostCriado }){
         event.preventDefault();
         try {
             const token = localStorage.getItem('jwtToken');
-            const res = await axios.post('http://localhost:5000/posts', {
+            const res = await api.post('/posts', {
                 titulo: titulo,
                 texto: textValue
             }, {
