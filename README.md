@@ -1,10 +1,10 @@
-# 📋 Relatório de Implantação de Sistema - Avaliação Prática
+# Relatório de Implantação de Sistema - Avaliação Prática
 
 Sistema completo com arquitetura **Full Stack**, composto por **Frontend (React)**, **Backend (Node.js/Express)** e **Banco de Dados Relacional (PostgreSQL + Sequelize)**, com autenticação via JWT, gerenciamento de vagas e mural de postagens.
 
 ---
 
-## 🔗 Links de Implantação (Deploy)
+## Links de Implantação (Deploy)
 
 * **Frontend (Vercel):** [https://avaliacao-pratica-one.vercel.app](https://avaliacao-pratica-one.vercel.app/)
 * **Repositório GitHub:** [https://github.com/Stancryy/Avaliacao-pratica](https://github.com/Stancryy/Avaliacao-pratica)
@@ -12,7 +12,7 @@ Sistema completo com arquitetura **Full Stack**, composto por **Frontend (React)
 
 ---
 
-## 🏗️ 1. Implantação do Banco de Dados
+## 1. Implantação do Banco de Dados
 
 * **SGBD:** PostgreSQL
 * **ORM:** Sequelize (Node.js)
@@ -44,7 +44,7 @@ Sistema completo com arquitetura **Full Stack**, composto por **Frontend (React)
 
 ---
 
-## ⚙️ 2. Implantação do Backend (API REST)
+## 2. Implantação do Backend (API REST)
 
 * **Tecnologia:** Node.js com Express e ES Modules (`type: module`).
 * **Segurança:** Autenticação por token **JWT** (JSON Web Token) e senhas protegidas.
@@ -69,7 +69,7 @@ DB_HOST=localhost
 
 ---
 
-## 💻 3. Implantação do Frontend
+## 3. Implantação do Frontend
 
 * **Tecnologia:** React (SPA) com React Router v7 e Axios.
 * **Hospedagem:** Vercel ([https://avaliacao-pratica-one.vercel.app](https://avaliacao-pratica-one.vercel.app/)).
@@ -92,30 +92,30 @@ DB_HOST=localhost
 
 ---
 
-## 📖 4. API Reference (Rotas da API)
+## 4. API Reference (Rotas da API)
 
 #### Autenticação & Usuários
 | Método | Rota | Autenticação | Descrição |
 | :--- | :--- | :---: | :--- |
-| `POST` | `/registrar` | ❌ Não | Cadastra um novo usuário (`nome`, `idade`, `email`, `senha`) |
-| `POST` | `/login` | ❌ Não | Autentica o usuário e retorna o token JWT |
-| `GET` | `/painel` | 🔒 Sim (JWT) | Retorna dados do usuário autenticado |
+| `POST` | `/registrar` | Não | Cadastra um novo usuário (`nome`, `idade`, `email`, `senha`) |
+| `POST` | `/login` | Não | Autentica o usuário e retorna o token JWT |
+| `GET` | `/painel` | Sim (JWT) | Retorna dados do usuário autenticado |
 
 #### Vagas
 | Método | Rota | Autenticação | Descrição |
 | :--- | :--- | :---: | :--- |
-| `GET` | `/vagas` | ❌ Não | Lista todas as vagas de emprego cadastradas |
+| `GET` | `/vagas` | Não | Lista todas as vagas de emprego cadastradas |
 
 #### Posts
 | Método | Rota | Autenticação | Descrição |
 | :--- | :--- | :---: | :--- |
-| `GET` | `/posts` | ❌ Não | Retorna a lista de todos os posts com informações do autor |
-| `POST` | `/posts` | 🔒 Sim (JWT) | Cria uma nova postagem associada ao usuário logado |
-| `PUT` | `/posts/:id/curtir`| ❌ Não | Incrementa ou atualiza a contagem de curtidas do post |
+| `GET` | `/posts` | Não | Retorna a lista de todos os posts com informações do autor |
+| `POST` | `/posts` | Sim (JWT) | Cria uma nova postagem associada ao usuário logado |
+| `PUT` | `/posts/:id/curtir`| Não | Incrementa ou atualiza a contagem de curtidas do post |
 
 ---
 
-## 🛠️ 5. Como Rodar o Projeto Localmente (Run Locally)
+## 5. Como Rodar o Projeto Localmente (Run Locally)
 
 ### Pré-requisitos
 * [Node.js](https://nodejs.org/) instalado (v18+)
@@ -147,7 +147,7 @@ A aplicação abrirá no seu navegador em: `http://localhost:3000`
 
 ---
 
-## 🤝 6. Suporte e Autoria
+## 6. Suporte e Autoria
 
 Projeto desenvolvido por **Matheus Araújo** como parte da Avaliação Prática.
 
